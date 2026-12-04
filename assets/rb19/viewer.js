@@ -3,7 +3,7 @@ import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 import { RoomEnvironment } from '../vendor/environments/RoomEnvironment.js';
 
-export async function showCar(stage, controls, onContextLost, modelUrl = new URL('./rb19.glb', import.meta.url).href, initialAngle = 1.02) {
+export async function showCar(stage, controls, onContextLost, modelUrl = new URL('./rb19.glb', import.meta.url).href, initialAngle = 1.02, cockpit = null) {
   const renderer = new Three.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65));
   renderer.toneMapping = Three.ACESFilmicToneMapping;
@@ -67,8 +67,21 @@ export async function showCar(stage, controls, onContextLost, modelUrl = new URL
 
   const canvas = renderer.domElement;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Interactive 3D model of the Red Bull RB19');
+  canvas.setAttribute('aria-label', 'Interactive car model. In driver view, use WASD or arrow keys to look around. Escape returns outside.');
+  canvas.tabIndex = 0;
   stage.append(canvas);
+  let driverView = false;
+  let lookYaw = cockpit?.yaw || 0;
+  let lookPitch = -.08;
+  const driverButton = controls.querySelector('[data-view="driver"]');
+  for (const button of controls.querySelectorAll('[data-view]')) button.disabled = false;
+  stage.dataset.view = 'exterior';
+  if (driverButton) {
+    driverButton.hidden = !cockpit;
+    driverButton.textContent = 'Driver’s seat';
+    driverButton.setAttribute('aria-pressed', 'false');
+  }
+  const lookDirection = new Three.Vector3();
   let angle = initialAngle;
   let tilt = 0;
   const tiltLimit = Math.PI / 6;
@@ -88,7 +101,7 @@ export async function showCar(stage, controls, onContextLost, modelUrl = new URL
 
   function syncSpin() {
     spinButton.textContent = spinning ? 'Pause spin' : 'Resume spin';
-    if (spinning && inView && !document.hidden && pointer === null) {
+    if (!driverView && spinning && inView && !document.hidden && pointer === null) {
       if (!frame) frame = requestAnimationFrame(animate);
     } else {
       cancelAnimationFrame(frame);
@@ -128,11 +141,19 @@ export async function showCar(stage, controls, onContextLost, modelUrl = new URL
     if (!width || !height) return;
     camera.aspect = width / height;
     const distance = Math.max(1, 1.67 / camera.aspect) / zoom;
-    camera.position.set(0, 2.72 * distance, 5.45 * distance);
-    camera.lookAt(0, -.1, 0);
+    camera.fov = driverView ? 78 : 36;
+    camera.near = driverView ? .005 : .1;
+    if (driverView) {
+      camera.position.fromArray(cockpit.eye);
+      lookDirection.set(Math.sin(lookYaw) * Math.cos(lookPitch), Math.sin(lookPitch), -Math.cos(lookYaw) * Math.cos(lookPitch));
+      camera.lookAt(lookDirection.add(camera.position));
+    } else {
+      camera.position.set(0, 2.72 * distance, 5.45 * distance);
+      camera.lookAt(0, -.1, 0);
+    }
     camera.updateProjectionMatrix();
-    turntable.rotation.y = angle;
-    carPivot.rotation.z = tilt;
+    turntable.rotation.y = driverView ? 0 : angle;
+    carPivot.rotation.z = driverView ? 0 : tilt;
     if (width !== renderWidth || height !== renderHeight) {
       renderer.setSize(width, height, false);
       renderWidth = width;
@@ -147,6 +168,41 @@ export async function showCar(stage, controls, onContextLost, modelUrl = new URL
     tilt = Three.MathUtils.clamp(tilt + delta, -tiltLimit, tiltLimit);
   }
 
+  function setDriverView(active) {
+    driverView = active;
+    stage.dataset.view = active ? 'driver' : 'exterior';
+    if (driverButton) {
+      driverButton.textContent = active ? 'Exterior view' : 'Driver’s seat';
+      driverButton.setAttribute('aria-pressed', String(active));
+    }
+    for (const button of controls.querySelectorAll('[data-view]')) {
+      if (['left', 'right', 'in', 'out', 'tilt-left', 'tilt-right', 'spin'].includes(button.dataset.view)) button.disabled = active;
+    }
+    lookYaw = cockpit?.yaw || 0;
+    lookPitch = -.08;
+    syncSpin();
+    render();
+    if (active) canvas.focus({ preventScroll: true });
+  }
+
+  canvas.addEventListener('keydown', event => {
+    if (!driverView || event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key.toLowerCase();
+    if (key === 'escape') {
+      event.preventDefault();
+      setDriverView(false);
+      driverButton.focus({ preventScroll: true });
+      return;
+    }
+    const directions = { w: [0, .045], arrowup: [0, .045], s: [0, -.045], arrowdown: [0, -.045], a: [-.055, 0], arrowleft: [-.055, 0], d: [.055, 0], arrowright: [.055, 0] };
+    const delta = directions[key];
+    if (!delta) return;
+    event.preventDefault();
+    lookYaw += delta[0];
+    lookPitch = Three.MathUtils.clamp(lookPitch + delta[1], -1.25, 1.25);
+    render();
+  });
+
   function changeView(event) {
     switch (event.target.closest('button')?.dataset.view) {
       case 'left': angle -= .28; break;
@@ -155,7 +211,12 @@ export async function showCar(stage, controls, onContextLost, modelUrl = new URL
       case 'out': zoom = Math.max(.72, zoom / 1.16); break;
       case 'tilt-left': tiltBy(.14); break;
       case 'tilt-right': tiltBy(-.14); break;
-      case 'reset': angle = initialAngle; tilt = 0; zoom = 1; break;
+      case 'driver': if (cockpit) setDriverView(!driverView); return;
+      case 'reset':
+        angle = initialAngle; tilt = 0; zoom = 1;
+        lookYaw = cockpit?.yaw || 0; lookPitch = -.08;
+        if (driverView) canvas.focus({ preventScroll: true });
+        break;
       case 'spin': spinning = !spinning; syncSpin(); return;
       default: return;
     }
@@ -172,8 +233,13 @@ export async function showCar(stage, controls, onContextLost, modelUrl = new URL
   });
   canvas.addEventListener('pointermove', event => {
     if (pointer !== event.pointerId) return;
-    angle += (event.clientX - previousX) * .011;
-    if (event.pointerType !== 'touch') tiltBy((event.clientY - previousY) * .009);
+    if (driverView) {
+      lookYaw -= (event.clientX - previousX) * .006;
+      lookPitch = Three.MathUtils.clamp(lookPitch + (event.clientY - previousY) * .006, -1.25, 1.25);
+    } else {
+      angle += (event.clientX - previousX) * .011;
+      if (event.pointerType !== 'touch') tiltBy((event.clientY - previousY) * .009);
+    }
     previousX = event.clientX;
     previousY = event.clientY;
     render();

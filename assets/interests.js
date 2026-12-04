@@ -1,8 +1,8 @@
-import { showCar } from './rb19/viewer.js?v=collection-1';
+import { showCar } from './rb19/viewer.js?v=driver-1';
 
 const cars = {
   rb19: {
-    name: 'Red Bull RB19',
+    name: 'Red Bull RB19', cockpit: { eye: [0, .29, .05], yaw: Math.PI },
     model: './rb19/rb19.glb', poster: './rb19/rb19.webp',
     description: 'The 2023 Formula 1 car, from the earlier homepage display.',
     author: 'Redgrund', license: 'CC BY 4.0',
@@ -10,7 +10,7 @@ const cars = {
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
   ferrari: {
-    name: 'Ferrari 296 GT3 · Verstappen.com Racing',
+    name: 'Ferrari 296 GT3 · Verstappen.com Racing', cockpit: { eye: [.33, .15, -.12], yaw: Math.PI },
     model: './cars/ferrari.glb', poster: './cars/ferrari.webp',
     description: 'A Ferrari 296 GT3 in Verstappen.com Racing livery.',
     author: 'VTX', license: 'CC BY-NC-SA 4.0',
@@ -18,7 +18,7 @@ const cars = {
     licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
   },
   mercedes: {
-    name: 'Mercedes-AMG GT3 · Red Bull Racing',
+    name: 'Mercedes-AMG GT3 · Red Bull Racing', cockpit: { eye: [-.58, .31, -.42], yaw: Math.PI / 2 },
     model: './cars/mercedes.glb', poster: './cars/mercedes.webp', angle: 1.02 + Math.PI,
     description: 'A Mercedes-AMG GT3 in Red Bull Racing livery.',
     author: 'VTX', license: 'CC BY-NC-SA 4.0',
@@ -66,10 +66,10 @@ async function selectCar(key) {
     status.textContent = 'Still preview. Explore the original model through the creator link below.';
   }
   try {
-    dispose = await showCar(stage, controls, fallback, new URL(car.model, import.meta.url).href, car.angle);
+    dispose = await showCar(stage, controls, fallback, new URL(car.model, import.meta.url).href, car.angle, car.cockpit);
     stage.dataset.mode = 'interactive';
     controls.hidden = false;
-    status.textContent = 'Drag to rotate and tilt. Reset restores the view.';
+    status.textContent = 'Drag to rotate. Driver’s seat uses WASD / arrows or drag to look. Escape returns outside.';
   } catch (error) {
     console.warn('Car viewer:', error);
     fallback();
