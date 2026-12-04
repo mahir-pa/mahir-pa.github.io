@@ -3,7 +3,7 @@ import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 import { RoomEnvironment } from '../vendor/environments/RoomEnvironment.js';
 
-export async function showCar(stage, controls, onContextLost) {
+export async function showCar(stage, controls, onContextLost, modelUrl = new URL('./rb19.glb', import.meta.url).href, initialAngle = 1.02) {
   const renderer = new Three.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65));
   renderer.toneMapping = Three.ACESFilmicToneMapping;
@@ -32,7 +32,7 @@ export async function showCar(stage, controls, onContextLost) {
 
   try {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const { scene: car } = await loader.loadAsync(new URL('./rb19.glb', import.meta.url).href);
+    const { scene: car } = await loader.loadAsync(modelUrl);
     const bounds = new Three.Box3().setFromObject(car);
     const center = bounds.getCenter(new Three.Vector3());
     const size = bounds.getSize(new Three.Vector3());
@@ -69,7 +69,6 @@ export async function showCar(stage, controls, onContextLost) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', 'Interactive 3D model of the Red Bull RB19');
   stage.append(canvas);
-  const initialAngle = 1.02;
   let angle = initialAngle;
   let tilt = 0;
   const tiltLimit = Math.PI / 6;
@@ -183,7 +182,7 @@ export async function showCar(stage, controls, onContextLost) {
     pointer = null;
     syncSpin();
   });
-  canvas.addEventListener('webglcontextlost', () => {
+  function dispose() {
     spinning = false;
     syncSpin();
     visibility.disconnect();
@@ -193,8 +192,21 @@ export async function showCar(stage, controls, onContextLost) {
     controls.removeEventListener('click', changeView);
     lighting.dispose();
     renderer.dispose();
+    const textures = new Set();
+    scene.traverse(object => {
+      object.geometry?.dispose();
+      for (const material of object.material ? (Array.isArray(object.material) ? object.material : [object.material]) : []) {
+        for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+        material.dispose();
+      }
+    });
+    textures.forEach(texture => texture.dispose());
     canvas.remove();
+  }
+  canvas.addEventListener('webglcontextlost', () => {
+    dispose();
     onContextLost();
   }, { once: true });
   render();
+  return dispose;
 }
