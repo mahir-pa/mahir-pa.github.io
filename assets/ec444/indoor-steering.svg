@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#172331"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="white"/>
+  <!-- route through waypoints -->
+  <polyline points="30,262 200,250 330,220 450,160 580,80" fill="none" stroke="#2354a4" stroke-width="4"/>
+  <g fill="#2354a4">
+    <circle cx="30" cy="262" r="6"/><circle cx="200" cy="250" r="6"/><circle cx="330" cy="220" r="6"/>
+    <circle cx="450" cy="160" r="6"/><circle cx="580" cy="80" r="6"/>
+  </g>
+  <text x="470" y="200" fill="#2354a4">planned route</text>
+  <text x="470" y="218" fill="#2354a4">(dots = waypoints)</text>
+  <!-- car -->
+  <g transform="translate(150 300) rotate(-5)">
+    <rect x="-30" y="-15" width="60" height="30" rx="4" fill="#e9ecef" stroke="#172331" stroke-width="2"/>
+    <rect x="12" y="-19" width="14" height="6" fill="#172331"/><rect x="12" y="13" width="14" height="6" fill="#172331"/>
+    <rect x="-26" y="-19" width="14" height="6" fill="#172331"/><rect x="-26" y="13" width="14" height="6" fill="#172331"/>
+  </g>
+  <text x="96" y="340">buggy (x, z) from OptiTrack</text>
+  <!-- heading -->
+  <line x1="150" y1="300" x2="262" y2="290" stroke="#172331" stroke-width="2" marker-end="url(#a)"/>
+  <text x="268" y="300">heading θ</text>
+  <!-- cross-track error -->
+  <line x1="150" y1="300" x2="153" y2="253" stroke="#a31920" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="153" cy="253" r="5" fill="#a31920"/>
+  <text x="122" y="244" fill="#a31920" font-weight="bold">P</text>
+  <text x="158" y="272" fill="#a31920" font-weight="bold">e</text>
+  <!-- lookahead -->
+  <path d="M153,253 L200,250 L320,222" fill="none" stroke="#2b8a3e" stroke-width="6" stroke-opacity="0.45"/>
+  <text x="338" y="250" fill="#2b8a3e">L is 0.50 m past P</text>
+  <circle cx="320" cy="222" r="7" fill="#2b8a3e"/>
+  <text x="300" y="206" fill="#2b8a3e" font-weight="bold">L</text>
+  <line x1="150" y1="300" x2="313" y2="225" stroke="#172331" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="250" y="270">d</text>
+  <!-- steering angle -->
+  <path d="M219.7,293.9 A70,70 0 0,0 213.6,270.9" fill="none" stroke="#e67700" stroke-width="2.5"/>
+  <text x="224" y="287" fill="#e67700" font-weight="bold">α</text>
+  <!-- legend -->
+  <text x="30" y="30" font-weight="bold">Every 50 ms</text>
+  <text x="30" y="52">1. P = closest point on the current route segment</text>
+  <text x="30" y="72">2. L = first upcoming target at least 0.50 m away, or finish</text>
+  <text x="30" y="92">3. α = angle between the heading and the line to L</text>
+  <text x="30" y="112">4. wrap α to the shortest signed turn</text>
+  <text x="30" y="132">5. steering pulse = clamp(1400 − 250 × α, 1275, 1525) µs</text>
+  <text x="30" y="152" fill="#a31920">e = distance from the buggy to P (cross-track error)</text>
+</svg>

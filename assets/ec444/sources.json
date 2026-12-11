@@ -1,7 +1,7 @@
 {
   "course": "Boston University · EC 444 · Fall 2026",
   "source_repository": "https://github.com/BU-EC444/Team5-Kumar-Lin-Liu-Patel",
-  "source_commit": "1d77cb9d798da5390d44156f38336d432c5eed78",
+  "source_commit": "0fc166a09c22a44288068f8ea085b459cd2f28f5",
   "repository_access": "Private course repository",
   "media": [
     {
@@ -48,8 +48,68 @@
       "file": "fobs-green.webp",
       "origin": "https://github.com/BU-EC444/Patel-Mahir/blob/main/skills/cluster-4/01/images/fobs-green.jpg",
       "caption": "IR bench test — both fobs display green, the same selected color."
+    },
+    {
+      "file": "lesla-indoor.webp",
+      "origin": "Frame at 35 seconds of the earlier physical driving video linked in Quest 5"
+    },
+    {
+      "file": "lesla-outdoor.webp",
+      "origin": "quest-6/images/buggy-hardware.jpg"
+    },
+    {
+      "file": "indoor-route.svg",
+      "origin": "quest-5/images/route.svg",
+      "caption": "Commanded route; not a physical trajectory"
+    },
+    {
+      "file": "indoor-steering.svg",
+      "origin": "quest-5/images/steering.svg"
+    },
+    {
+      "file": "lesla-field-6032.mp4",
+      "origin": "IMG_6032.MOV",
+      "duration_seconds": 5.6,
+      "processing": "Full recording transcoded to H.264/AAC; supplied locally by Mahir Patel after the external sharing check."
+    },
+    {
+      "file": "lesla-field-6033.mp4",
+      "origin": "IMG_6033.MOV",
+      "duration_seconds": 10.3,
+      "processing": "Full recording transcoded to H.264/AAC; supplied locally by Mahir Patel after the external sharing check."
+    },
+    {
+      "file": "lesla-field-6034.mp4",
+      "origin": "IMG_6034.MOV",
+      "duration_seconds": 9.8,
+      "processing": "Full recording transcoded to H.264/AAC; supplied locally by Mahir Patel after the external sharing check."
+    },
+    {
+      "file": "lesla-field-6035.mp4",
+      "origin": "IMG_6035.MOV",
+      "duration_seconds": 3.6,
+      "processing": "Full recording transcoded to H.264/AAC; supplied locally by Mahir Patel after the external sharing check."
+    },
+    {
+      "file": "lesla-field-6036.mp4",
+      "origin": "IMG_6036.MOV",
+      "duration_seconds": 8.4,
+      "processing": "Full recording transcoded to H.264/AAC; supplied locally by Mahir Patel after the external sharing check."
+    },
+    {
+      "file": "lesla-field-6037.mp4",
+      "origin": "IMG_6037.MOV",
+      "duration_seconds": 23.4,
+      "processing": "Full recording transcoded to H.264/AAC; supplied locally by Mahir Patel after the external sharing check."
     }
   ],
-  "authorship": "Quests 1 and 2 are team projects. Quests 3 and 4 were built by Mahir Patel.",
-  "voting_video": "Quest 4 README contained placeholder demo links. No full-voting video is linked on the website."
+  "authorship": "EC 444 team projects; descriptions use we for team work.",
+  "voting_video": "Quest 4 README contained placeholder demo links. No full-voting video is linked on the website.",
+  "latest_reports": "READMEs for Quests 1–6 reviewed for the six-project update.",
+  "external_media_access": {
+    "checked": "2026-12-10",
+    "method": "Signed-out Google Drive viewer and unauthenticated download request",
+    "indoor": "Public viewer and video download accessible",
+    "outdoor": "All six original Drive links require sign-in. User supplied matching local MOV files; browser-compatible MP4 copies are hosted on the portfolio."
+  }
 }
