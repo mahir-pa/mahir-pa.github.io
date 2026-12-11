@@ -1,0 +1,55 @@
+{
+  "course": "Boston University · EC 444 · Fall 2026",
+  "source_repository": "https://github.com/BU-EC444/Team5-Kumar-Lin-Liu-Patel",
+  "source_commit": "1d77cb9d798da5390d44156f38336d432c5eed78",
+  "repository_access": "Private course repository",
+  "media": [
+    {
+      "file": "packtrack-wiring.webp",
+      "origin": "Quest 1 linked presentation, slide 3 original wiring image"
+    },
+    {
+      "file": "packtrack-presentation.mp4",
+      "origin": "https://drive.google.com/file/d/1blz8Qc-pUO-t00eQn8m8LHaH09k5TG-P/view",
+      "processing": "H.264/AAC browser copy, full 86-second presentation recording"
+    },
+    {
+      "file": "packtrack-poster.webp",
+      "origin": "Frame at 45 seconds of the original Quest 1 presentation recording"
+    },
+    {
+      "file": "scooterbox.webp",
+      "origin": "quest-2/images/IMG_0826.jpg"
+    },
+    {
+      "file": "scooterbox-demo.mp4",
+      "origin": "https://drive.google.com/file/d/1Bt5aSI4M9c24PqH1Z_VVYMKea6czZX9u/view",
+      "processing": "H.264/AAC browser copy, full recording"
+    },
+    {
+      "file": "fleetcon.webp",
+      "origin": "quest-3/images/four-scooter-boxes.jpg"
+    },
+    {
+      "file": "fleetcon-demo.mp4",
+      "origin": "https://drive.google.com/file/d/1KsbIcWGd16LGCmlFgwA9A5BZ35y_eZVF/view",
+      "processing": "H.264/AAC browser copy, full 165-second recording"
+    },
+    {
+      "file": "fleetcon-dashboard.webp",
+      "origin": "Frame at 87 seconds of the original FleetCon recording"
+    },
+    {
+      "file": "fobs-red.webp",
+      "origin": "https://github.com/BU-EC444/Patel-Mahir/blob/main/skills/cluster-4/01/images/fobs-red.jpg",
+      "caption": "IR bench test — both fobs display red, the same selected color."
+    },
+    {
+      "file": "fobs-green.webp",
+      "origin": "https://github.com/BU-EC444/Patel-Mahir/blob/main/skills/cluster-4/01/images/fobs-green.jpg",
+      "caption": "IR bench test — both fobs display green, the same selected color."
+    }
+  ],
+  "authorship": "Quests 1 and 2 are team projects. Quests 3 and 4 were built by Mahir Patel.",
+  "voting_video": "Quest 4 README contained placeholder demo links. No full-voting video is linked on the website."
+}

@@ -1,0 +1,126 @@
+.projects-title { padding-bottom: 25px; }
+.projects-title h1 { font-size: clamp(44px, 6vw, 78px); letter-spacing: -.055em; margin: 15px 0 0; line-height: 1.08; }
+.projects-title h1 span { color: var(--copper); }
+.connected-section { padding-top: 35px; border-bottom: 1px solid var(--line); }
+.connected-heading { max-width: 920px; margin-bottom: 35px; }
+.course-label { color: var(--copper); font: 12px/1.6 'IBM Plex Mono', monospace; }
+.connected-heading h2 { font-size: clamp(32px, 4vw, 53px); letter-spacing: -.045em; line-height: 1.12; margin: 15px 0 22px; }
+.connected-intro { max-width: 73ch; color: var(--muted); font-size: 17px; line-height: 1.8; }
+.quest-feature-grid,.quest-compact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
+.quest-compact-grid { margin-top: 25px; }
+.quest-card { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); transition: border-color .2s, box-shadow .2s; }
+.quest-card:hover { border-color: var(--copper); box-shadow: 0 8px 24px var(--shadow); }
+.quest-card:focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; }
+.quest-cover { position: relative; height: 390px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.quest-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.quest-cover-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px; }
+.quest-cover-label { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 10px; width: fit-content; max-width: calc(100% - 24px); color: #f4f0e8; background: #18201ced; border: 1px solid #ffffff25; border-radius: 3px; font: 10px/1.6 'IBM Plex Mono', monospace; letter-spacing: .04em; }
+.quest-card-copy { padding: 28px; }
+.quest-card-copy .eyebrow { font-size: 10px; line-height: 1.7; margin-bottom: 14px; color: var(--copper); }
+.quest-card-copy h3 { font-size: 29px; line-height: 1.18; letter-spacing: -.03em; margin: 0 0 12px; }
+.quest-card-copy > p:not(.eyebrow) { color: var(--muted); font-size: 15px; line-height: 1.75; margin: 0 0 15px; }
+.quest-card-copy .quest-card-subtitle { color: var(--ink) !important; font-size: 15px; }
+.quest-card-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.quest-card-facts span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font: 11px/1.5 'IBM Plex Mono', monospace; }
+.quest-read { display: inline-block; color: var(--green); font-size: 13px; font-weight: 600; margin-top: 24px; padding-bottom: 4px; border-bottom: 1px solid var(--green); }
+.quest-compact { display: grid; grid-template-columns: .65fr 1fr; }
+.quest-compact-image { min-height: 255px; background: var(--surface); }
+.quest-compact-image img { display: block; height: 100%; width: 100%; object-fit: contain; }
+.quest-compact:first-child .quest-compact-image { background: #f7f5ea; }
+.quest-compact .quest-card-copy { padding: 23px; }
+.quest-compact .quest-card-copy h3 { font-size: 24px; }
+.quest-compact .quest-read { margin-top: 6px; }
+.connected-home-link { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; padding: 23px; margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
+.connected-home-link > span:first-child { font-size: 20px; letter-spacing: -.02em; }
+.connected-home-link small { grid-column: 1; color: var(--muted); font: 11px/1.7 'IBM Plex Mono',monospace; }
+.connected-home-link > span:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 13px; color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
+.quest-page { max-width: 1200px; margin: auto; padding: 55px 5% 85px; }
+.quest-title { padding-block: 30px 32px; }
+.quest-title h1 { font-size: clamp(36px,5.3vw,67px); letter-spacing: -.045em; line-height: 1.12; margin: 20px 0 15px; max-width: 950px; }
+.quest-subtitle { font-size: 21px; color: var(--copper); letter-spacing: -.02em; line-height: 1.5; }
+.quest-intro { max-width: 70ch; font-size: 18px; line-height: 1.8; color: var(--muted); }
+.quest-byline { display: flex; flex-wrap: wrap; gap: 13px 28px; padding-top: 20px; border-top: 1px solid var(--line); margin-top: 26px; color: var(--muted); font: 11px/1.8 'IBM Plex Mono', monospace; }
+.quest-figure { margin: 0 0 35px; border: 1px solid var(--line); background: var(--surface); border-radius: 5px; overflow: hidden; }
+.quest-figure img { display: block; width: 100%; max-height: 650px; object-fit: contain; }
+.quest-figure figcaption { border-top: 1px solid var(--line); padding: 13px 17px; color: var(--muted); font-size: 13px; line-height: 1.8; background: var(--paper); }
+.wiring-figure { background: #f7f5ea; }
+.wiring-figure img { max-height: 470px; padding: 20px; }
+.quest-text { max-width: 850px; margin-block: 42px; }
+.quest-text h2,.quest-video h2 { font-size: clamp(24px,3vw,33px); letter-spacing: -.035em; line-height: 1.2; margin-bottom: 18px; }
+.quest-text p,.quest-text li { color: var(--muted); font-size: 16px; line-height: 1.95; }
+.quest-text p { margin-bottom: 18px; }
+.quest-text ul { padding-left: 20px; }
+.quest-text code,.quest-log code { color: var(--ink); background: var(--surface); font-family: 'IBM Plex Mono',monospace; font-size: .83em; overflow-wrap: anywhere; }
+.quest-path { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); list-style: none; margin: 35px 0; padding: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.quest-path li { padding: 21px; background: var(--surface); border-right: 1px solid var(--line); }
+.quest-path li:last-child { border: 0; }
+.quest-path strong { display: block; color: var(--green); font-size: 15px; margin-bottom: 12px; }
+.quest-path span { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.quest-facts { display: grid; grid-template-columns: repeat(3,1fr); border-block: 1px solid var(--line); margin-block: 35px; }
+.quest-facts > div { padding: 23px 20px; border-right: 1px solid var(--line); }
+.quest-facts > div:last-child { border: 0; }
+.quest-facts strong { display: block; font-size: 25px; color: var(--copper); margin-bottom: 12px; letter-spacing: -.04em; }
+.quest-facts span { font-size: 13px; color: var(--muted); }
+.quest-photo-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+.quest-photo-pair .quest-figure img { max-height: none; aspect-ratio: 3/4; object-fit: contain; }
+.quest-media-note { color: var(--muted); font-size: 13px; line-height: 1.9; margin-top: -10px; max-width: 85ch; }
+.quest-video { margin-block: 48px; }
+.quest-video video { width: 100%; max-height: 640px; display: block; border: 1px solid var(--line); border-radius: 5px; background: #131816; }
+.quest-video p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+.quest-log { margin: 30px 0; padding: 0; border: 1px solid var(--line); border-radius: 5px; }
+.quest-log > div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 24px; border-bottom: 1px solid var(--line); }
+.quest-log > div:last-child { border: 0; }
+.quest-log dt { color: var(--copper); font-size: 14px; }
+.quest-log dd { margin: 0; }
+.quest-log code { display: inline-block; white-space: normal; padding: 7px 9px; font-size: 12px; line-height: 1.9; }
+.quest-log p { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 12px 0 0; }
+.quest-sources { padding-top: 28px; margin-top: 45px; border-top: 1px solid var(--line); }
+.quest-sources h2 { font-size: 21px; letter-spacing: -.03em; }
+.quest-sources p { color: var(--muted); font-size: 13px; line-height: 2; }
+.quest-sources a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.quest-next { display: block; margin-top: 35px; background: var(--surface); border: 1px solid var(--line); padding: 25px; border-radius: 5px; }
+.quest-next a { display: block; }
+.quest-next small { display: block; font: 10px/1.6 'IBM Plex Mono',monospace; color: var(--muted); margin-bottom: 10px; letter-spacing: .07em; }
+.quest-next span { color: var(--green); font-size: 21px; letter-spacing: -.025em; }
+@media(max-width:1050px) {
+ .quest-cover { height: 330px; }
+ .quest-compact { grid-template-columns: 1fr; }
+ .quest-compact-image { height: 240px; min-height: 0; border-bottom: 1px solid var(--line); }
+}
+@media(max-width:740px) {
+ .connected-section { padding-top: 25px; }
+ .connected-heading h2 { font-size: 33px; }
+ .course-label { font-size: 10px; }
+ .connected-intro { font-size: 16px; line-height: 1.8; }
+ .quest-feature-grid,.quest-compact-grid { grid-template-columns: 1fr; gap: 22px; }
+ .quest-cover { height: 365px; }
+ .quest-card-copy { padding: 23px; }
+ .quest-card-copy h3 { font-size: 27px; }
+ .quest-card-copy > p:not(.eyebrow) { font-size: 15px; }
+ .quest-cover-label { font-size: 8px; line-height: 1.8; }
+ .quest-compact { grid-template-columns: .65fr 1fr; }
+ .quest-compact-image { height: auto; min-height: 250px; border: 0; }
+ .quest-compact .quest-card-copy { padding: 20px; }
+ .quest-compact .quest-card-copy > p:not(.eyebrow) { font-size: 14px; }
+ .connected-home-link { grid-template-columns: 1fr; }
+ .connected-home-link > span:last-child { grid-column: 1; grid-row: auto; }
+ .quest-page { padding-top: 30px; }
+ .quest-title h1 { font-size: 37px; }
+ .quest-subtitle { font-size: 19px; }
+ .quest-intro { font-size: 16px; }
+ .quest-byline { font-size: 10px; }
+ .quest-text { margin-block: 32px; }
+ .quest-text p,.quest-text li { font-size: 15px; }
+ .quest-path { grid-template-columns: 1fr; }
+ .quest-path li { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+ .quest-path strong { margin-bottom: 7px; }
+ .quest-facts { grid-template-columns: 1fr; }
+ .quest-facts > div { display: flex; align-items: center; gap: 20px; padding: 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+ .quest-facts strong { margin: 0; font-size: 23px; min-width: 110px; }
+ .quest-photo-pair { grid-template-columns: 1fr; gap: 0; }
+ .quest-log > div { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+ .quest-video { margin-block: 35px; }
+}
+@media(prefers-reduced-motion:reduce) { .quest-card { transition: none; } }
+.quest-cover-pair { grid-template-rows: minmax(0,1fr); }
+.quest-cover-pair img { min-width: 0; min-height: 0; }
