@@ -158,10 +158,6 @@
  .quest-compact-image { height: 160px; min-height: 0; border-bottom: 1px solid var(--line); }
  .quest-compact .quest-card-copy { padding: 18px; }
 }
-.card-ec444 .card-art { aspect-ratio: 4/3; display: flex; flex-direction: column; }
-.card-ec444 .card-art > img { position: absolute; inset: 0; height: 100%; width: 100%; padding: 0; object-fit: cover; filter: none; }
-.card-ec444 .card-topline { z-index: 1; position: relative; margin: 12px 12px auto; }
-.card-ec444 .art-code { z-index: 1; position: relative; margin: auto 12px 12px; }
 .quest-field-media { margin-block: 42px; }
 .quest-field-media > h2 { font-size: 28px; letter-spacing: -.03em; margin-bottom: 18px; }
 .quest-field-media > p { color: var(--muted); font-size: 15px; line-height: 1.9; max-width: 85ch; }
@@ -174,4 +170,22 @@
 .quest-field-grid figure > a { margin-inline: 18px; color: var(--green); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 @media(max-width:740px) {
  .quest-field-grid { grid-template-columns: 1fr; }
+}
+
+/* Connected systems: the same line-drawing treatment as the workbench cards. */
+.card-ec444 .connected-drawing { display: block; width: 100%; padding: 15px 0 10px; color: var(--green); transition: transform .5s; }
+.card-ec444 .card-topline,.card-ec444 .art-code { background: none; border: 0; border-radius: 0; }
+.card-ec444 .card-topline { padding: 13px 13px 0; }
+.card-ec444 .art-code { padding: 0 13px 14px; }
+.card-ec444 .connected-accent { stroke: var(--copper); }
+.card-ec444 .connected-signal { stroke-dasharray: 5 18; animation: connected-flow 2s linear infinite; opacity: .85; }
+.card-ec444 .connected-route { stroke: var(--copper); stroke-dasharray: 3 5; opacity: .55; }
+.card-ec444 .connected-led { animation: connected-pulse 2s ease-in-out infinite; }
+.card-ec444:hover .connected-drawing,.card-ec444:focus-visible .connected-drawing { transform: scale(1.04); }
+.card-ec444:hover .connected-signal,.card-ec444:focus-visible .connected-signal { animation-duration: .8s; }
+@keyframes connected-flow { to { stroke-dashoffset: -46; } }
+@keyframes connected-pulse { 50% { opacity: .3; } }
+@media(prefers-reduced-motion:reduce) {
+ .card-ec444 .connected-signal,.card-ec444 .connected-led { animation: none; }
+ .card-ec444 .connected-drawing { transition: none; transform: none; }
 }
